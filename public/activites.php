@@ -9,6 +9,16 @@ $requete = $pdo->query($sql);
 $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 
 require __DIR__ . '/../src/inclusions/entete.php';
+
+if (empty($activites)) {
+    echo "Aucune activité à venir.";
+} else {
+    foreach ($activites as $activite) {
+        echo "<h2>" . htmlspecialchars($activite['titre']) . "</h2>";
+        echo "<p>" . htmlspecialchars($activite['description']) . "</p>";
+        echo "<p>" . htmlspecialchars($activite['lieu']) . "</p>";
+    }
+}
 ?>
 
 <main class="container py-5">
