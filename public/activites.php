@@ -1,12 +1,21 @@
+
 <?php
 $titrePage = 'Catalogue';
-$activites = require __DIR__ . '/../src/donnees/demo.php';
-// Étape 1 : remplacer ce tableau de démonstration par les résultats d’une requête PDO.
+
+require_once __DIR__ . '/../src/bdd/connexion.php';
+
+$pdo = connecterBase();
+
+$sql = "SELECT id, titre, description, date_activite, lieu, capacite FROM activite";
+$requete = $pdo->query($sql);
+$activites = $requete->fetchAll(PDO::FETCH_ASSOC);
+
 require __DIR__ . '/../src/inclusions/entete.php';
 ?>
+
 <main class="container py-5">
     <h1>Catalogue des activités</h1>
-    <p class="text-secondary">Données de démonstration</p>
+    <p class="text-secondary">Les nouvelles activités</p>
     <div class="catalogue row g-3">
         <?php foreach ($activites as $activite): ?>
             <article class="col-md-6 col-lg-4">
