@@ -3,7 +3,7 @@ $titrePage = 'Catalogue';
 
 require_once __DIR__ . '/../src/bdd/bdd.php';
 
-$sql = "SELECT id, titre, description, date_activite, lieu, capacite FROM activite";
+$sql = "SELECT id, titre, description, date_activite, lieu, capacite FROM activite WHERE date_activite > NOW()";
 
 $requete = $pdo->query($sql);
 $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
