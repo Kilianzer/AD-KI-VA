@@ -30,8 +30,8 @@
 ## Contraintes d'intégrité
 - L'adresse e-mail d'un compte doit être unique.
 - Le libellé d'une catégorie doit être unique.
+- Un compte ne peut s'inscrire qu'une seule fois à une même activité.
 - Chaque activité est liée à une seule catégorie.
 - Chaque activité est créée par un seul compte.
-- Un compte ne peut s'inscrire qu'une seule fois à une même activité.
 - La capacité d'une activité doit être strictement positive.
 - Les clés étrangères garantissent la cohérence des relations entre les tables.
