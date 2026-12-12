@@ -20,3 +20,13 @@
 | S'inscrire à une activité complète | Inscription refusée |Adam |
 | Consulter mes inscriptions | Les activités du membre apparaissent | Adam|
 | Se désister | Une place est libérée | Adam|
+| Créer une activité | Activité ajoutée au catalogue | Kilian |
+| Créer une activité avec une date passée | Création refusée | Adam|
+| Créer une activité avec une capacité de 0 | Création refusée | Kilian |
+| Consulter mes activités | Affichage de mes activités uniquement | Adam |
+| Modifier une activité | Modifications enregistrées | Kilian |
+| Modifier l'activité d'un autre compte | Accès refusé | Adam |
+| Réduire la capacité sous le nombre d'inscrits | Modification refusée | Adam |
+| Consulter les inscrits | Liste des participants affichée | Kilian |
+| Annuler une activité | Activité signalée comme annulée | Kilian |
+| S'inscrire à une activité annulée | Inscription refusée | Adam |
