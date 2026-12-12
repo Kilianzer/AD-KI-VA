@@ -48,6 +48,16 @@ require DIR . '/../src/inclusions/entete.php';
         Voir la fiche
     </a>
 
+    <?php if ($activite["etat"] === "ouverte"
+    && strtotime($activite["date_activite"]) > time()) { ?>
+
+    <form action="desistement.php" method="post">
+        <input type="hidden" name="id_activite" value="<?= $activite["id"] ?>">
+        <button type="submit">Se désister</button>
+    </form>
+
+<?php } ?>
+
 <?php } ?>
 
 <br>
