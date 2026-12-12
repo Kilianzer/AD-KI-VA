@@ -1,19 +1,15 @@
-# MCD — Campus Activités
+# Modèle conceptuel de données
 
-## Entités et propriétés
+## Entités
 
-### COMPTE
+COMPTE
 - id_compte (identifiant)
 - nom
 - prenom
 - email
-- mot_de_passe_hash
+- mot_de_passe
 
-### CATEGORIE
-- id_categorie (identifiant)
-- libelle
-
-### ACTIVITE
+ACTIVITE
 - id (identifiant)
 - titre
 - description
@@ -22,26 +18,32 @@
 - capacite
 - etat
 
-## Associations et cardinalités
+CATEGORIE
+- id_categorie (identifiant)
+- libelle
 
-### CLASSER
-- CATEGORIE (0,N) — ACTIVITE (1,1)
-- Une catégorie peut classer zéro à plusieurs activités.
-- Chaque activité appartient à une et une seule catégorie.
+## Associations
 
 ### ORGANISER
-- COMPTE (0,N) — ACTIVITE (1,1)
-- Un compte peut créer zéro à plusieurs activités.
-- Chaque activité est créée par un seul compte organisateur.
+
+COMPTE (0,N) ---- ORGANISER ---- (1,1) ACTIVITE
+
+Un compte peut organiser plusieurs activités.
+Une activité possède un seul organisateur.
+
+### CLASSER
+
+CATEGORIE (0,N) ---- CLASSER ---- (1,1) ACTIVITE
+
+Une catégorie peut contenir plusieurs activités.
+Une activité appartient à une seule catégorie.
 
 ### PARTICIPER
-- COMPTE (0,N) — ACTIVITE (0,N)
-- Un compte peut s'inscrire à zéro ou plusieurs activités.
-- Une activité peut recevoir zéro à plusieurs inscriptions, dans la limite de sa capacité.
-- L'association PARTICIPER porte l'attribut date_inscription, elle devient la table associative INSCRIPTION dans le modèle relationnel.
 
-## Règles de gestion
-- L'adresse électronique d'un compte est unique.
-- Un même compte ne peut avoir qu'une inscription à une activité donnée.
-- La capacité limite le nombre d'inscriptions à une activité.
-- L'état d'une activité permet notamment de distinguer une activité ouverte d'une activité annulée.
+COMPTE (0,N) ---- PARTICIPER ---- (0,N) ACTIVITE
+
+Attribut : date_inscription
+
+Un compte peut participer à plusieurs activités.
+Une activité peut accueillir plusieurs participants.
+Un compte ne peut s'inscrire qu'une seule fois à une même activité.

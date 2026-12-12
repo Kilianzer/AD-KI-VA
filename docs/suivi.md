@@ -1,26 +1,10 @@
-# Suivi du binôme
-
-## Conception
-
-- Membres du binôme :
-- Emplacement du dictionnaire, du MCD et du modèle relationnel :
-- Validation du schéma par le professeur :
-
 ## Recette
 
 | Situation | Résultat attendu | Résultat observé | Vérifié par |
 |---|---|---|---|
-| Ouvrir la fiche avec un identifiant inexistant | Message clair | | |
-
-## Livraisons
-
-| Version | Identifiant du commit | Fonctionnalités vérifiées | Points à reprendre |
-|---|---|---|---|
-| Première livraison | | | |
-| Seconde livraison | | | |
-
-## Suivi des retours
-
-| Retour reçu | Modification apportée | Vérification |
-|---|---|---|
-| | | |
+| Ouvrir le catalogue | Afficher les activités à venir | 3 activités affichées | Kilian |
+| Modifier un titre dans la base | Le titre change sur le site | Titre modifié | Kilian |
+| Activité passée | Elle ne doit pas apparaître | Activité absente | Kilian |
+| Ouvrir une fiche existante | Afficher les informations | Fiche affichée | Kilian |
+| Identifiant inexistant | Afficher un message | | |
+| Identifiant invalide | Afficher un message | | |

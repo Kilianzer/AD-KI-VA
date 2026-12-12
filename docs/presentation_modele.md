@@ -1,23 +1,24 @@
-# Présentation du modèle de données — Campus Activités
+# Présentation du modèle de données
 
-Notre modèle comporte quatre tables : COMPTE, CATEGORIE, ACTIVITE et INSCRIPTION.
+Notre base de données contient quatre tables.
 
-- COMPTE identifie les utilisateurs grâce à leur nom, prénom et adresse e-mail unique.
-- CATEGORIE permet de classer les activités.
-- ACTIVITE contient le titre, la description, la date, le lieu, la capacité et l'état de chaque activité. Chaque activité est rattachée à une catégorie et à un compte organisateur.
-- INSCRIPTION relie un compte à une activité et conserve la date de l'inscription.
+- Compte contient les informations des membres.
+- Activite contient les informations des activités.
+- Categorie permet de classer les activités.
+- Inscription permet de savoir qui participe à une activité.
 
-## Retrouver les participants d'une activité
+## Comment retrouver les participants à une activité ?
 
-La table INSCRIPTION contient l'identifiant du compte et celui de l'activité. Pour retrouver les participants,
-on relie INSCRIPTION à COMPTE avec `id_compte`, puis on filtre les inscriptions sur l'identifiant de l'activité.
+On recherche dans la table inscription les comptes associés
+à l'identifiant de l'activité.
+On retrouve ensuite leur nom et leur prénom dans la table compte.
 
-## Empêcher une double inscription
+## Comment empêcher une double inscription ?
 
-La table INSCRIPTION utilise une clé primaire composée de `id_compte` et `id_activite`.
-Cette contrainte empêche un même compte de s'inscrire plusieurs fois à la même activité.
+La clé primaire composée de id_compte et id_activite empêche
+un compte de s'inscrire deux fois à la même activité.
 
-## Respecter la capacité
+## Comment reconnaître un organisateur ?
 
-La capacité maximale est enregistrée dans ACTIVITE. Le nombre d'inscriptions associées à l'activité
-permet de vérifier qu'il reste des places avant d'accepter une nouvelle inscription.
+Lorsqu'un membre crée une activité, son identifiant est enregistré
+dans le champ id_organisateur de la table activite.

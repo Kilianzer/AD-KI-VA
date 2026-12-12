@@ -1,37 +1,35 @@
-# Modèle relationnel — Campus Activités
+# Modèle relationnel
 
 ## COMPTE
-- **id_compte** : INT AUTO_INCREMENT — clé primaire
-- nom : VARCHAR(100) — NOT NULL
-- prenom : VARCHAR(100) — NOT NULL
-- email : VARCHAR(255) — NOT NULL
-- mot_de_passe_hash : VARCHAR(255) —  NOT NULL
+
+COMPTE (id_compte, nom, prenom, email, mot_de_passe)
+
+- Clé primaire : id_compte
+- Clé unique : email
+
 ## CATEGORIE
-- **id_categorie** : INT UNSIGNED — clé primaire
-- libelle : VARCHAR(100) — obligatoire, unique
+
+CATEGORIE (id_categorie, libelle)
+
+- Clé primaire : id_categorie
+- Clé unique : libelle
 
 ## ACTIVITE
-- **id** : INT UNSIGNED — clé primaire
-- titre : VARCHAR(120) —NOT NULL
-- description : TEXT — NOT NULL
-- date_activite : DATE — NOT NULL
-- lieu : VARCHAR(120) — NOT NULL
-- capacite : INT NOT NULL
-- etat : VARCHAR(20) — NOT NULL
-- id_categorie : INT NOT NULL — clé étrangère vers CATEGORIE(id_categorie)
-- id_organisateur : INT NOT NULL — clé étrangère vers COMPTE(id_compte)
+
+ACTIVITE (id, titre, description, date_activite, lieu, capacite, etat, id_categorie, id_organisateur)
+
+- Clé primaire : id
+- Clé étrangère : id_categorie référence CATEGORIE(id_categorie)
+- Clé étrangère : id_organisateur référence COMPTE(id_compte)
+- La capacité doit être supérieure à 0.
+- L'état peut être ouverte ou annulée.
 
 ## INSCRIPTION
-- **id_compte** : INT AUTO_INCREMENT — clé étrangère vers COMPTE(id_compte)
-- **id_activite** : INT AUTO_INCREMENT — clé étrangère vers ACTIVITE(id)
-- date_inscription : DATE NOT NULL 
-- Clé primaire composée de: (id_compte, id_activite)
 
-## Contraintes d'intégrité
-- L'adresse e-mail d'un compte doit être unique.
-- Le libellé d'une catégorie doit être unique.
-- Un compte ne peut s'inscrire qu'une seule fois à une même activité.
-- Chaque activité est liée à une seule catégorie.
-- Chaque activité est créée par un seul compte.
-- La capacité d'une activité doit être strictement positive.
-- Les clés étrangères garantissent la cohérence des relations entre les tables.
+INSCRIPTION (id_compte, id_activite, date_inscription)
+
+- Clé primaire composée : id_compte, id_activite
+- Clé étrangère : id_compte référence COMPTE(id_compte)
+- Clé étrangère : id_activite référence ACTIVITE(id)
+
+La clé primaire composée empêche un membre de s'inscrire plusieurs fois à la même activité.
