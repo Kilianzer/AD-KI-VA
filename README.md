@@ -1,33 +1,29 @@
-# Campus activités
+# ## Installation de la base de données
 
-Maquette de départ du projet BTS SIO SLAM. Ouvrez le cahier des charges Word situé à côté de ce dossier dans le ZIP.
+1. Démarrer MAMP ou WAMP.
+2. Ouvrir phpMyAdmin.
+3. Importer le fichier sql/01_activite.sql.
+4. Importer ensuite le fichier sql/02_evolution.sql.
+5. Vérifier la connexion à la base dans src/bdd/bdd.php.
 
-## Lancer la maquette
+## Organisation de la base de données
 
-1. Extrayez le ZIP. Ouvrez un terminal dans `campus-activites`, le dossier qui contient ce README.
-2. Vérifiez PHP avec `php -v`. Sous Wamp, si la commande est introuvable, utilisez le chemin de `php.exe` indiqué par le professeur.
-3. Lancez `php -S 127.0.0.1:8000 -t public` et laissez le terminal ouvert.
-4. Ouvrez <http://127.0.0.1:8000/> et cliquez sur **Consulter le catalogue**. La maquette affiche trois activités fictives sans base de données. Arrêtez le serveur avec `Ctrl+C`.
+La base campus_activites contient quatre tables :
 
-Si le professeur fournit une adresse via Wamp/Apache, utilisez celle-ci avec `public/` comme racine web. Le serveur PHP intégré est réservé aux essais locaux. La feuille Bootstrap 5.3.8 est chargée depuis [jsDelivr](https://getbootstrap.com/docs/5.3/) et nécessite un accès réseau. Le contenu reste consultable sans cette feuille.
+- compte
+- activite
+- categorie
+- inscription
 
-## Passer au catalogue SQL
+Les activités existantes sont associées à un organisateur fictif
+lors de l'importation du deuxième fichier SQL.
 
-1. Démarrez MySQL ou MariaDB. Vérifiez que le PHP utilisé pour lancer le site charge `pdo_mysql` (`php -m`).
-2. Importez `sql/01_activite.sql` avec phpMyAdmin. Si vous avez une base imposée et des droits limités, sélectionnez cette base et importez une copie du script dont les deux instructions `CREATE DATABASE` et `USE` ont été retirées. Ajustez le nom dans la configuration locale.
-3. Copiez `config/connexion.exemple.php` en `config/connexion.local.php`, puis adaptez le nom de la base, le port et vos identifiants. Le fichier local est ignoré par Git. Vérifiez-le avec `git status --ignored` une fois le dépôt créé.
-4. Dans `public/activites.php`, chargez `src/bdd/connexion.php` avec un chemin basé sur `__DIR__`, appelez `connecterBase()` et remplacez les données de démonstration par le résultat de votre requête. La connexion est fournie. Les requêtes et la fiche de détail font partie du travail demandé.
-5. Vérifiez la provenance des données en modifiant provisoirement un titre dans votre base de test, puis rechargez la page. Rétablissez le titre après le test.
+Chaque activité est également associée à une catégorie.
+Par défaut, les activités sont classées dans la catégorie Autre,
+sauf l'activité 2 en Informatique et l'activité 4 en Sport.
 
-## Se repérer
+## Lancement du projet sous MAMP
 
-| Dossier | Rôle |
-|---|---|
-| `public/` | Pages et ressources accessibles au navigateur |
-| `src/` | Inclusions PHP, données de démonstration et connexion PDO |
-| `config/` | Exemple versionné et configuration locale à créer |
-| `sql/` | Script initial, puis scripts d’évolution du binôme |
-| `docs/` | Notes de conception, scénarios de test et suivi des rendus |
+Ouvrir cette adresse dans le navigateur :
 
-Git se lance à la racine de `campus-activites`. Si vous poursuivez dans le dépôt de la première séquence, intégrez cette base dans ce dépôt et vérifiez les différences avant de committer. Si vous partez du ZIP, un membre initialise le dépôt, puis le publie et invite son partenaire. Le partenaire clone le dépôt commun. Consultez la séance Git pour la procédure sur `main`.
-# AD-KI-VA
+http://localhost:8888/AD-KI-VA/public/index.php
