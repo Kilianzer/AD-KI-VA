@@ -1,5 +1,7 @@
 
 <?php
+session_start();
+
 $titrePage = 'Catalogue';
 
 require_once __DIR__ . '/../src/bdd/bdd.php';
