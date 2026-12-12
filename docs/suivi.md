@@ -6,17 +6,17 @@
 | Modifier un titre dans la base | Le titre change sur le site | Titre modifié | Kilian |
 | Activité passée | Elle ne doit pas apparaître | Activité absente | Kilian |
 | Ouvrir une fiche existante | Afficher les informations | Fiche affichée | Kilian |
-| Identifiant inexistant | Afficher un message | | |
-| Identifiant invalide | Afficher un message | | |
-| Créer un compte | Le compte est enregistré | | |
-| Utiliser un email déjà existant | Inscription refusée | | |
-| Se connecter | Redirection vers le catalogue | | |
-| Mauvais mot de passe | Connexion refusée | | |
-| Se déconnecter | La session est fermée | | |
-| Filtrer par catégorie | Les activités correspondantes apparaissent | | |
-| Afficher les places restantes | Le nombre de places est correct | | |
-| S'inscrire à une activité | Une place est occupée | | |
-| S'inscrire deux fois | Inscription refusée | | |
-| S'inscrire à une activité complète | Inscription refusée | | |
-| Consulter mes inscriptions | Les activités du membre apparaissent | | |
-| Se désister | Une place est libérée | | |
+| Identifiant inexistant | Afficher un message | Kilian |
+| Identifiant invalide | Afficher un message | Kilian |
+| Créer un compte | Le compte est enregistré | Kilian |
+| Utiliser un email déjà existant | Inscription refusée | Kilian |
+| Se connecter | Redirection vers le catalogue | Kilian |
+| Mauvais mot de passe | Connexion refusée | Kilian |
+| Se déconnecter | La session est fermée | Kilian |
+| Filtrer par catégorie | Les activités correspondantes apparaissent | Adam |
+| Afficher les places restantes | Le nombre de places est correct | Adam |
+| S'inscrire à une activité | Une place est occupée | Adam |
+| S'inscrire deux fois | Inscription refusée | Adam |
+| S'inscrire à une activité complète | Inscription refusée |Adam |
+| Consulter mes inscriptions | Les activités du membre apparaissent | Adam|
+| Se désister | Une place est libérée | Adam|
