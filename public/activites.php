@@ -6,12 +6,31 @@ $titrePage = 'Catalogue';
 
 require_once __DIR__ . '/../src/bdd/bdd.php';
 
-$sql = "SELECT id, titre, description, date_activite, lieu, capacite
-        FROM activite
-        WHERE date_activite > NOW()
-        ORDER BY date_activite ASC";
-
+$sql = "SELECT * FROM categorie";
 $requete = $pdo->query($sql);
+$categories = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+$categorie = filter_input(INPUT_GET, "categorie", FILTER_VALIDATE_INT);
+
+if ($categorie > 0) {
+
+    $sql = "SELECT * FROM activite
+            WHERE date_activite > NOW()
+            AND id_categorie = :categorie
+            ORDER BY date_activite ASC";
+
+    $requete = $pdo->prepare($sql);
+    $requete->execute(["categorie" => $categorie]);
+
+} else {
+
+    $sql = "SELECT * FROM activite
+            WHERE date_activite > NOW()
+            ORDER BY date_activite ASC";
+
+    $requete = $pdo->query($sql);
+}
+
 $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 
 require __DIR__ . '/../src/inclusions/entete.php';
@@ -32,6 +51,28 @@ require __DIR__ . '/../src/inclusions/entete.php';
 <?php } ?>
 
     <p class="text-secondary">Les nouvelles activités</p>
+
+    <form method="get">
+
+    <label>Catégorie</label>
+
+    <select name="categorie">
+
+        <option value="0">Toutes les catégories</option>
+
+        <?php foreach ($categories as $cat) { ?>
+
+            <option value="<?= $cat["id_categorie"] ?>">
+                <?= htmlspecialchars($cat["libelle"]) ?>
+            </option>
+
+        <?php } ?>
+
+    </select>
+
+    <button type="submit">Filtrer</button>
+
+</form>
 
     <div class="catalogue row g-3">
         <?php if (empty($activites)): ?>
