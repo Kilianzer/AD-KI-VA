@@ -1,29 +1,45 @@
-# ## Installation de la base de données
+Installation du projet
+Cloner le dépôt GitHub.
+Placer le projet dans le dossier htdocs de MAMP ou www de WAMP.
+Démarrer Apache et MySQL.
+Ouvrir phpMyAdmin.
 
-1. Démarrer MAMP ou WAMP.
-2. Ouvrir phpMyAdmin.
-3. Importer le fichier sql/01_activite.sql.
-4. Importer ensuite le fichier sql/02_evolution.sql.
-5. Vérifier la connexion à la base dans src/bdd/bdd.php.
+Installation de la base de données
+Importer les fichiers SQL dans cet ordre sur une base neuve :
 
-## Organisation de la base de données
+sql/01_activite.sql
+sql/02_evolution.sql
 
-La base campus_activites contient quatre tables :
+Le premier fichier crée la table activite et ajoute les activités fictives.
 
-- compte
-- activite
-- categorie
-- inscription
+Le deuxième fichier ajoute les tables compte, categorie et inscription.
 
-Les activités existantes sont associées à un organisateur fictif
-lors de l'importation du deuxième fichier SQL.
+Les activités initiales sont associées à un organisateur fictif.
+L'activité 2 appartient à la catégorie Informatique et l'activité 4
+à la catégorie Sport. Les autres sont dans la catégorie Autre.
 
-Chaque activité est également associée à une catégorie.
-Par défaut, les activités sont classées dans la catégorie Autre,
-sauf l'activité 2 en Informatique et l'activité 4 en Sport.
+Configuration de la connexion
+Copier le fichier config/connexion.exemple.php et renommer la copie
+connexion.local.php dans le même dossier.
 
-## Lancement du projet sous MAMP
+Modifier les paramètres selon la configuration de son ordinateur.
 
-Ouvrir cette adresse dans le navigateur :
+Le fichier connexion.local.php ne doit pas être envoyé sur GitHub.
 
+Lancement du site
+Avec MAMP :
 http://localhost:8888/AD-KI-VA/public/index.php
+
+Avec WAMP :
+http://localhost/AD-KI-VA/public/index.php
+
+Fonctionnalités
+Consultation et filtrage des activités
+Inscription et connexion des utilisateurs
+Inscription et désistement aux activités
+Consultation de ses inscriptions
+Création, modification et annulation des activités
+Consultation de la liste des inscrits
+
+Documentation
+Les documents de conception et les tests se trouvent dans le dossier docs.
