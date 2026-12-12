@@ -52,6 +52,14 @@ require DIR . '/../src/inclusions/entete.php';
         Modifier
     </a>
 
+    <form action="annuler_activite.php" method="post">
+
+    <input type="hidden" name="id" value="<?= $activite["id"] ?>">
+
+    <button type="submit">Annuler</button>
+
+</form>
+
 <?php } ?>
 
 <?php } ?>
