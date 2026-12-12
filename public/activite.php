@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require_once __DIR__ . '/../src/bdd/bdd.php';
 
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
@@ -57,6 +59,20 @@ require __DIR__ . '/../src/inclusions/entete.php';
     <p>Catégorie : <?= htmlspecialchars($categorie["libelle"]) ?></p>
     <p>Places restantes : <?= $placesRestantes ?></p>
     <p>État : <?= htmlspecialchars($activite["etat"]) ?></p>
+
+
+    <?php if (isset($_SESSION["id_compte"])) { ?>
+
+    <form action="inscription_activite.php" method="post">
+        <input type="hidden" name="id_activite" value="<?= $id ?>">
+        <button type="submit">S'inscrire</button>
+    </form>
+
+<?php } else { ?>
+
+    <a href="login.php">Se connecter pour participer</a>
+
+<?php } ?>
 
     <a href="activites.php">Retour</a>
 
