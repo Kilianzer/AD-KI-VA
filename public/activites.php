@@ -22,6 +22,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
     <div class="catalogue row g-3">
         <?php if (empty($activites)): ?>
             <p>Aucune activité à venir.</p>
+        <?php else: ?>
 
             <?php foreach ($activites as $activite): ?>
                 <article class="col-md-6 col-lg-4">
