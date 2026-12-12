@@ -41,6 +41,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
     <?php if (isset($_SESSION["id_compte"])) { ?>
 
     <p>Bonjour <?= htmlspecialchars($_SESSION["prenom"]) ?></p>
+    <a href="creer_activite.php">Créer une activité</a>
     <a href="mes_inscriptions.php">Mes inscriptions</a>
     <a href="deconnexion.php">Se déconnecter</a>
 
