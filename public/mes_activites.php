@@ -42,6 +42,8 @@ require DIR . '/../src/inclusions/entete.php';
     <p>Capacité : <?= $activite["capacite"] ?></p>
 
     <p>Etat : <?= htmlspecialchars($activite["etat"]) ?></p>
+    <a href="inscrits.php?id=<?= $activite["id"] ?>">
+    Voir les inscrits</a>
 
     <?php if ($activite["etat"] === "ouverte"
     && strtotime($activite["date_activite"]) > time()) { ?>
