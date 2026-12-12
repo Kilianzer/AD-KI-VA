@@ -19,6 +19,18 @@ require __DIR__ . '/../src/inclusions/entete.php';
 
 <main class="container py-5">
     <h1>Catalogue des activités</h1>
+    <?php if (isset($_SESSION["id_compte"])) { ?>
+
+    <p>Bonjour <?= htmlspecialchars($_SESSION["prenom"]) ?></p>
+    <a href="deconnexion.php">Se déconnecter</a>
+
+<?php } else { ?>
+
+    <a href="login.php">Se connecter</a>
+    <a href="inscription.php">S'inscrire</a>
+
+<?php } ?>
+
     <p class="text-secondary">Les nouvelles activités</p>
 
     <div class="catalogue row g-3">
