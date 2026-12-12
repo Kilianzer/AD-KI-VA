@@ -20,6 +20,21 @@ if (!$activite) {
     echo "Activité introuvable";
     exit;
 }
+$sql = "SELECT libelle FROM categorie WHERE id_categorie = :id";
+
+$requete = $pdo->prepare($sql);
+$requete->execute(["id" => $activite["id_categorie"]]);
+
+$categorie = $requete->fetch(PDO::FETCH_ASSOC);
+
+$sql = "SELECT COUNT(*) FROM inscription WHERE id_activite = :id";
+
+$requete = $pdo->prepare($sql);
+$requete->execute(["id" => $id]);
+
+$nombreInscrits = $requete->fetchColumn();
+
+$placesRestantes = $activite["capacite"] - $nombreInscrits;
 
 $titrePage = "Activité";
 
@@ -38,6 +53,10 @@ require __DIR__ . '/../src/inclusions/entete.php';
     <p>Lieu : <?= htmlspecialchars($activite["lieu"]) ?></p>
 
     <p>Capacité : <?= $activite["capacite"] ?></p>
+    
+    <p>Catégorie : <?= htmlspecialchars($categorie["libelle"]) ?></p>
+    <p>Places restantes : <?= $placesRestantes ?></p>
+    <p>État : <?= htmlspecialchars($activite["etat"]) ?></p>
 
     <a href="activites.php">Retour</a>
 
