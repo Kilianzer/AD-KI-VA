@@ -43,6 +43,15 @@ require DIR . '/../src/inclusions/entete.php';
 
     <p>Etat : <?= htmlspecialchars($activite["etat"]) ?></p>
 
+    <?php if ($activite["etat"] === "ouverte"
+    && strtotime($activite["date_activite"]) > time()) { ?>
+
+    <a href="modifier_activite.php?id=<?= $activite["id"] ?>">
+        Modifier
+    </a>
+
+<?php } ?>
+
 <?php } ?>
 
 <a href="activites.php">Retour au catalogue</a>
