@@ -1,3 +1,37 @@
+# Suivi du projet Campus Activités
+
+## Membres du groupe
+
+- Adam
+- Kilian
+- Valentin
+
+## Travail réalisé
+
+- Création de la base de données
+- Connexion à la base de données avec PDO
+- Affichage du catalogue des activités
+- Affichage des fiches des activités
+- Inscription et connexion au site
+- Gestion des sessions et de la déconnexion
+- Filtrage par catégorie
+- Gestion des inscriptions et des désistements
+- Création, modification et annulation des activités
+- Affichage de la liste des participants
+- Vérification des droits des utilisateurs
+- Mise à jour du README
+
+## Organisation du travail
+
+Nous travaillons en groupe de trois sur un dépôt
+GitHub commun.
+
+Nous utilisons Git pour partager nos modifications
+et suivre l'avancement du projet.
+
+Nous effectuons des tests pour vérifier le bon
+fonctionnement des différentes fonctionnalités.
+
 ## Recette
 
 | Situation | Résultat attendu | Résultat observé | Vérifié par |
@@ -28,5 +62,25 @@
 | Modifier l'activité d'un autre compte | Accès refusé | Modification impossible | Adam |
 | Réduire la capacité sous le nombre d'inscrits | Modification refusée | Message d'erreur affiché | Adam |
 | Consulter les inscrits | Liste des participants affichée | Liste affichée | Kilian |
-| Annuler une activité | Activité signalée comme annulée | Etat modifié et activité conservée | Kilian |
+| Annuler une activité | Activité signalée comme annulée | État modifié et activité conservée | Kilian |
 | S'inscrire à une activité annulée | Inscription refusée | Activité annulée | Adam |
+| S'inscrire à une activité passée | Inscription refusée | À tester | |
+| Consulter mes inscriptions après une annulation | Activité signalée comme annulée | À tester | |
+| Se désister d'une activité annulée | Désistement refusé | À tester | |
+| Créer une activité sans être connecté | Accès refusé | À tester | |
+| Vérification des erreurs & ajouts des dernières modifications | En cours | Valentin |
+## Bilan
+
+Les principales fonctionnalités demandées dans le
+cahier des charges ont été développées.
+
+Les tests effectués permettent de vérifier le
+fonctionnement du catalogue, des comptes,
+des inscriptions et de la gestion des activités.
+
+Il reste quelques vérifications à effectuer avant
+le rendu du projet.
+
+## Corrections après le premier rendu
+
+À compléter après le retour du professeur.
