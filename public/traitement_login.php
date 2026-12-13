@@ -2,14 +2,22 @@
 
 session_start();
 
-require_once DIR . '/../src/bdd/bdd.php';
+require_once __DIR__ . '/../src/bdd/bdd.php';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    if (!isset($_POST["email"], $_POST["mot_de_passe"])
-         !is_string($_POST["email"])
-         !is_string($_POST["mot_de_passe"])) {
-        echo "Champs invalides";
+    if (!isset($_POST["email"], $_POST["mot_de_passe"])) {
+        echo "Champs manquants";
+        exit;
+    }
+
+    if (!is_string($_POST["email"])) {
+        echo "Email invalide";
+        exit;
+    }
+
+    if (!is_string($_POST["mot_de_passe"])) {
+        echo "Mot de passe invalide";
         exit;
     }
 
