@@ -6,12 +6,12 @@ CREATE TABLE compte (
     prenom VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
     mot_de_passe VARCHAR(255) NOT NULL
-);
+) ENGINE=InnoDB;
 
 CREATE TABLE categorie (
     id_categorie INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     libelle VARCHAR(100) NOT NULL UNIQUE
-);
+) ENGINE=InnoDB;
 
 INSERT INTO categorie (libelle)
 VALUES ('Sport'), ('Informatique'), ('Culture'), ('Autre');
@@ -44,4 +44,4 @@ CREATE TABLE inscription (
     PRIMARY KEY (id_compte, id_activite),
     FOREIGN KEY (id_compte) REFERENCES compte(id_compte),
     FOREIGN KEY (id_activite) REFERENCES activite(id)
-);
+) ENGINE=InnoDB;
