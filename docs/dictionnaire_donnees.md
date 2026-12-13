@@ -27,7 +27,7 @@
 | date_activite | DATETIME | Date et heure | NOT NULL |
 | lieu | VARCHAR(120) | Lieu de l'activité | NOT NULL |
 | capacite | INT UNSIGNED | Nombre de places | NOT NULL, supérieur à 0 |
-| etat | VARCHAR(20) | État de l'activité | ouverte ou annulée |
+| etat | VARCHAR(20) | État de l'activité | NOT NULL, ouverte ou annulee, DEFAULT 'ouverte' |
 | id_categorie | INT UNSIGNED | Catégorie de l'activité | Clé étrangère, NOT NULL |
 | id_organisateur | INT UNSIGNED | Créateur de l'activité | Clé étrangère, NOT NULL |
 
@@ -35,8 +35,9 @@
 
 | Champ | Type | Description | Contrainte |
 |---|---|---|---|
-| id_compte | INT UNSIGNED | Membre inscrit | Clé étrangère |
-| id_activite | INT UNSIGNED | Activité choisie | Clé étrangère |
-| date_inscription | DATETIME | Date de l'inscription | NOT NULL |
+| id_compte | INT UNSIGNED | Membre inscrit | Clé primaire composée, clé étrangère, NOT NULL |
+| id_activite | INT UNSIGNED | Activité choisie | Clé primaire composée, clé étrangère, NOT NULL |
+| date_inscription | DATETIME | Date de l'inscription | NOT NULL, DEFAULT CURRENT_TIMESTAMP |
 
-La clé primaire composée de id_compte et id_activite empêche les doubles inscriptions.
+La clé primaire composée de id_compte et id_activite
+empêche les doubles inscriptions.
