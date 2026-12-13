@@ -7,7 +7,7 @@ if (!isset($_SESSION["id_compte"])) {
     exit;
 }
 
-require_once DIR . '/../src/bdd/bdd.php';
+require_once __DIR__ . '/../src/bdd/bdd.php';
 
 $titrePage = "Mes activités";
 
@@ -20,7 +20,7 @@ $requete->execute(["id" => $_SESSION["id_compte"]]);
 
 $activites = $requete->fetchAll(PDO::FETCH_ASSOC);
 
-require DIR . '/../src/inclusions/entete.php';
+require __DIR__ . '/../src/inclusions/entete.php';
 ?>
 
 <h1>Mes activités</h1>
@@ -66,4 +66,4 @@ require DIR . '/../src/inclusions/entete.php';
 
 <a href="activites.php">Retour au catalogue</a>
 
-<?php require DIR . '/../src/inclusions/pied.php'; ?>
+<?php require __DIR__ . '/../src/inclusions/pied.php'; ?>
