@@ -2,7 +2,7 @@
 
 ## Présentation du projet
 
-Ce projet a été réalisé en binôme dans le cadre
+Ce projet a été réalisé en trio dans le cadre
 de notre première année de BTS SIO option SLAM.
 
 L'objectif est de créer un portail permettant aux
