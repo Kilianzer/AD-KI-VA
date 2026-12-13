@@ -133,15 +133,15 @@ http://127.0.0.1:8000/
 
 Il est également possible d'utiliser Apache.
 
-Avec WAMP, placer le projet dans le dossier www :
+Avec WAMP, placer le projet dans le dossier www 
 
-http://localhost/AD-KI-VA/public/index.php
 
-Avec MAMP, placer le projet dans le dossier htdocs :
 
-http://localhost:8888/AD-KI-VA/public/index.php
+Avec MAMP, placer le projet dans le dossier htdocs 
 
-Les adresses peuvent varier selon les ports utilisés.
+
+
+
 
 ## Structure du projet
 
@@ -182,8 +182,6 @@ Les principaux scénarios à vérifier sont :
   à un autre organisateur.
 - Annulation d'une activité.
 
-Les résultats des tests sont à consigner
-dans le dossier docs/.
 
 ## Gestion du projet avec Git
 
