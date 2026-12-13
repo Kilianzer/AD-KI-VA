@@ -187,16 +187,12 @@ dans le dossier docs/.
 
 ## Gestion du projet avec Git
 
-Le projet est développé en binôme avec Git et GitHub.
+Le projet est développé en trio 
 
-La branche principale utilisée est main.
 
-Chaque membre réalise des commits afin de suivre
-les modifications apportées au projet.
+
 
 ## Dépôt GitHub
 
 https://github.com/Kilianzer/AD-KI-VA
 
-Projet réalisé dans le cadre du BTS SIO SLAM
-2026-2028.
