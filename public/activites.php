@@ -55,27 +55,40 @@ require __DIR__ . '/../src/inclusions/entete.php';
 
     <p class="text-secondary">Les nouvelles activités</p>
 
-    <form method="get">
+    <form method="get" action="activites.php" class="mb-4">
 
-    <label>Catégorie</label>
+        <label for="categorie" class="form-label">
+            Catégorie
+        </label>
 
-    <select name="categorie">
+        <select name="categorie" id="categorie" class="form-select">
 
-        <option value="0">Toutes les catégories</option>
+            <option value="0">Toutes les catégories</option>
 
-        <?php foreach ($categories as $cat) { ?>
+            <?php foreach ($categories as $cat) { ?>
 
-            <option value="<?= $cat["id_categorie"] ?>">
-                <?= htmlspecialchars($cat["libelle"]) ?>
-            </option>
+                <option value="<?= (int) $cat["id_categorie"] ?>"
+                        <?php if ($categorie == $cat["id_categorie"]) {
+                            echo "selected";
+                        } ?>>
 
-        <?php } ?>
+                    <?= htmlspecialchars($cat["libelle"]) ?>
 
-    </select>
+                </option>
 
-    <button type="submit">Filtrer</button>
+            <?php } ?>
 
-</form>
+        </select>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Filtrer
+        </button>
+
+        <a href="activites.php" class="btn btn-secondary mt-3">
+            Réinitialiser
+        </a>
+
+    </form>
 
     <div class="catalogue row g-3">
         <?php if (empty($activites)): ?>
